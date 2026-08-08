@@ -1,0 +1,63 @@
+:root {
+  /* Base */
+  --base: #D9D6CC;
+  --surface: #F3F1E9;
+  --surface-2: #EAE7DC;
+  --ink: #21231F;
+  --ink-soft: #55584F;
+  --line: #B9B5A6;
+  --safety: #F0BE1B;
+  --safety-ink: #21231F;
+
+  /* Category / bin colors — matched to real-world recycling stream colors */
+  --c-cardboard: #A9754A;
+  --c-glass: #2E7A57;
+  --c-metal: #7C838B;
+  --c-paper: #3C6BA0;
+  --c-plastic: #D0722C;
+  --c-trash: #3B3B38;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  --radius: 3px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--base);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--safety);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
